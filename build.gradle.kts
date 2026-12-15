@@ -13,3 +13,6 @@ tasks {
         gradleVersion = "9.9.3"
     }
 }
+dependencies {
+    implementation(kotlin("test"))
+}

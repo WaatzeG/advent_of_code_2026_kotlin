@@ -1,18 +1,33 @@
+import kotlin.test.assertEquals
+
 fun main() {
     fun part1(input: List<String>): Int {
-        return input.size
+        return input
+            .map { it.toInt() }
+            .groupBy { it }
+            .asSequence()
+            .map { it.key to it.value.size }
+            .sortedByDescending { it.second }
+            .take(3)
+            .map { it.first }
+            .fold(1){acc, num -> acc * num }
     }
 
     fun part2(input: List<String>): Int {
-        return input.size
+        return input
+            .map { it.toInt() }
+            .groupBy { it }
+            .asSequence()
+            .map { it.key to it.value.size }
+            .sortedBy { it.second }
+            .take(3)
+            .map { it.first }
+            .fold(1){acc, num -> acc * num }
     }
 
-    // Test if implementation meets criteria from the description, like:
-    check(part1(listOf("test_input")) == 1)
-
-    // Or read a large test input from the `src/Day01_test.txt` file:
+    // Check sample input before continuing
     val testInput = readInput("Day01_test")
-    check(part1(testInput) == 1)
+    assertEquals(186276, part1(testInput))
 
     // Read the input from the `src/Day01.txt` file.
     val input = readInput("Day01")
